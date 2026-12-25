@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A day on the slope · Maison Bissen</title>
+<meta name="description" content="A film in thirteen shots, from the first view of the valley to the lights at the front door. A private screening of the Bissen house.">
+<style>:root{
+ --paper:#f5f0e2;--dark:#101d18;--accent:#efa477;--faint:#b4bdb4;--line:#c7cdbc38;--hair:#dbe0c31f;--pad:clamp(23px,3.8vw,95px);
+ --serif:Baskerville,"Iowan Old Style",Georgia,serif;
+ color-scheme:dark;font:400 clamp(14px,1vw,22px)/1.44 "Avenir Next","Helvetica Neue",Arial,sans-serif;
+ background:var(--dark);color:var(--paper);-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+html{scrollbar-color:#55665a transparent}
+body,main,button,ol,h1,h2,p{margin:0;padding:0}
+[hidden]{display:none!important}
+a,button{font:inherit;text-decoration:none;background:none;border:0;color:inherit;cursor:pointer;letter-spacing:-.02em;transition:color .28s}
+a:hover,button:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mini{font:400 clamp(10px,.756vw,18px)/1.47 "Menlo",Consolas,monospace;text-transform:uppercase;letter-spacing:.063em}
+header{height:clamp(78px,7vw,138px);display:flex;margin-inline:var(--pad);justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.head-centre{position:absolute;left:50%;transform:translateX(-50%);color:var(--faint)}
+.signature,nav,.meta,.title,.transport,.actions,.caption,.switch,.book-top{display:flex;align-items:center}
+.signature{gap:.67em;font-size:clamp(12px,.91vw,21px);line-height:1.04;font-weight:500;letter-spacing:-.023em}
+.signature small{display:block;font-size:.73em;letter-spacing:.15em;margin-top:.4em}
+.signature svg{width:3.3em;height:auto}
+nav{gap:2.55vw}
+nav span{display:inline-block;margin-left:.4em;color:var(--accent)}
+main{margin:0 var(--pad)}
+.title{justify-content:space-between;margin:clamp(29px,3vw,74px) 0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.98}
+h1{font-size:clamp(60px,min(7.7vw,12svh),202px);letter-spacing:-.061em}
+h1 em{font-weight:400;color:#d0c4aa}
+.meta{gap:1.2em;align-self:flex-end;margin-bottom:.75em}
+.meta i{width:.68em;height:.68em;background:var(--accent);border-radius:100%}
+.meta b{height:1px;width:3vw;background:var(--line)}
+.cinema{display:grid;grid-template-columns:69.95fr 30.05fr;gap:4.46vw;align-items:stretch}
+.view{min-width:0}
+.projector{width:100%;aspect-ratio:16/9;position:relative;background:#060b09}
+#screen{width:100%;height:100%;object-fit:contain;display:block}
+#fault{position:absolute;inset:0;background:#101d18c9;display:grid;align-content:center;justify-items:center;gap:1em}
+#fault a{text-decoration-line:underline}
+.caption{margin-top:clamp(14px,1.3vw,34px);gap:1.6vw}
+.caption .mini{color:var(--accent)}
+.caption h2{font-size:clamp(31px,3.45vw,79px);letter-spacing:-.045em;line-height:1.04}
+.transport{margin-left:auto;gap:.56em}
+.transport button{display:grid;place-items:center;width:clamp(43px,3.51vw,76px);aspect-ratio:1;border:1px solid #e1e2d086;border-radius:100%;transition:background .38s,color .38s}
+.transport button:hover{background:var(--paper);color:var(--dark)}
+.transport svg{width:52%;height:auto;fill:none;stroke-width:1.63;stroke:currentColor}
+.back{transform:rotate(180deg)}
+.actions{gap:1.52em;margin-top:1.2em;border-top:1px solid var(--line);padding-top:.8em;min-height:44px}
+.actions .mini{margin-right:auto;white-space:nowrap;letter-spacing:.026em;color:var(--faint)}
+.asset{padding-block:.68em;white-space:nowrap}
+.book{display:flex;flex-direction:column;min-width:0;min-height:0}
+.book-top{height:3.5em;justify-content:space-between;border-block:1px solid var(--line)}
+.book-top h2{color:var(--faint)}
+.switch{gap:1.5em}
+.switch button{padding-block:.74em}
+.switch [aria-pressed=true]{color:var(--accent)}
+ol{list-style:none;overflow:auto;scrollbar-width:thin;scrollbar-color:#66746a transparent;overscroll-behavior:contain}
+li{border-bottom:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:auto 28% 1fr auto;align-items:center;gap:1.1em;padding:1.24em .63em 1.24em .33em;position:relative}
+.strip:focus-visible{outline-offset:-2px}
+.strip-title{font-size:clamp(15px,1.08vw,25px);letter-spacing:-.025em;line-height:1.25}
+.strip-title small{display:block;font-size:max(10px,.67em);margin-top:.61em;color:var(--faint);letter-spacing:.018em}
+.strip .no,.strip .time{color:var(--faint);letter-spacing:0}
+.strip img{width:100%;height:auto;aspect-ratio:16/9;opacity:.76;transition:opacity .32s ease,filter .31s;filter:saturate(.7)}
+.strip[aria-current],.strip[aria-current] .no,.strip[aria-current] .time,.strip:hover{color:var(--accent)}
+.strip[aria-current] img,.strip:hover img{opacity:1;filter:none}
+.strip[aria-current]:after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#eda475}
+footer{display:grid;grid-template-columns:1fr 1.09fr 1fr;gap:6.3vw;padding:2.35em 0 3.9em;border-top:1px solid var(--line);margin-top:clamp(40px,4.7vw,116px);color:var(--faint);line-height:1.63;font-size:clamp(14px,1vw,22px);letter-spacing:-.012em}
+.tech{justify-self:end}
+.tech a{color:var(--paper);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.download{display:inline-block;margin-bottom:.51em;color:var(--accent);font-family:var(--serif);font-size:1.82em;letter-spacing:-.044em}
+@media(min-width:941px){.book{height:0;min-height:100%}.book ol{flex:1;min-height:0}}
+@media(min-width:941px) and (max-width:1220px){.cinema{grid-template-columns:66fr 34fr;gap:3.5vw}.strip{gap:.6em;grid-template-columns:auto 27% 1fr auto}.time{font-size:10px}}
+@media(max-width:940px){
+ .title{display:block;margin:32px 0 24px}.title .meta{margin-top:19px;font-size:11px}
+ .cinema{display:block}.book{margin-top:38px}
+ .strip{grid-template-columns:auto min(22%,164px) 1fr auto;gap:1.9em}
+ .strip-title{font-size:18px}
+ ol{overscroll-behavior:auto;overflow:visible}
+ footer{grid-template-columns:1fr 1fr;gap:30px}
+ .tech{justify-self:start}
+}
+@media(max-width:680px){
+ :root{--pad:5.35vw}
+ nav{gap:1.23em;font-size:13px}
+ nav span{display:none}.signature small{font-size:.64em}.signature svg{width:2.85em}
+ .head-centre{display:none}
+ h1{font-size:13.6vw}
+ header{height:71px}
+ .title{margin:32px 0 25px}.title .meta{font-size:10px;margin-top:24px}
+ .projector{width:100vw;margin-inline:calc(-1 * var(--pad))}
+ .caption{padding-top:7px;gap:3.25vw;min-height:66px}.caption h2{font-size:clamp(24px,6.65vw,40px);max-width:11em}
+ .actions{gap:.83em;flex-wrap:wrap;font-size:13px;margin-top:.55em}
+ .actions .mini{width:100%;margin-bottom:-.6em}
+ .strip{gap:1.05em;grid-template-columns:auto 25% 1fr auto;padding:1.35em 0}
+ .strip-title{font-size:15px}.strip .time{font-size:10px}
+ .transport{gap:7px}.transport button{width:41px}
+ .book{margin-top:24px}
+ footer{grid-template-columns:1fr;margin-top:28px;padding-top:26px;gap:19px}
+}
+@media(max-width:356px){
+ nav{gap:.8em;font-size:12px}.signature{font-size:10px}
+ .strip{gap:.68em}.strip-title small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+#curtain{position:absolute;inset:0;width:100%;height:100%;background:#050b0a;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+#curtain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#curtain:before{content:'';position:absolute;inset:0;background:linear-gradient(to top,#08120fa8,transparent 23%);z-index:-1}
+#curtain .play{width:clamp(64px,6.6vw,150px);aspect-ratio:1;border:1px solid #fff9e58c;outline:1px solid transparent;display:grid;place-items:center;border-radius:100%;background:#10231b40;color:#fff9ed;backdrop-filter:blur(13px);transition:transform .65s cubic-bezier(.15,.83,.21,1),background .45s,color .45s}
+#curtain svg{fill:currentColor;width:42%;height:auto}
+#curtain .mini{position:absolute;right:4%;bottom:5.7%;color:var(--paper);font-size:max(10px,.87vw)}
+#curtain:focus-visible,#curtain:focus{outline-offset:3px}
+#curtain:hover .play,#curtain:focus-visible .play{transform:scale(1.09);color:var(--dark);background:var(--paper)}
+@media(prefers-reduced-motion:reduce){#curtain .play{transition:none!important}}
+
+
+.versions{display:flex;align-items:center;justify-content:space-between;font-size:.94em;margin:.92em 0;gap:12px}
+.sound-mode{display:flex;gap:.22em;padding:.22em;border-radius:4em;box-shadow:inset 0 0 0 1px var(--line);align-items:center}
+.cut{border-radius:4em;transition:background .22s,color .22s;padding:.61em 1.24em;line-height:1.28;white-space:nowrap;min-height:37px}
+.cut[aria-pressed=true]{color:var(--dark);background:var(--paper)}
+.cut[aria-pressed=true]:hover{background:var(--accent)}
+.downloads{display:flex;gap:.75em 1.45em;flex-wrap:wrap;margin-bottom:1.2em}
+.versions+.caption{margin-top:0}.versions #takePrint{font-weight:500;min-height:41px}
+@media(min-width:941px){
+ .cinema{grid-template-rows:minmax(0,auto)}
+ .book{position:relative}
+ .book>ol{position:absolute;inset:3.5em 0 0}
+ .book-top h2{letter-spacing:.075em}
+}
+@media(max-width:680px){
+ .versions{font-size:clamp(11.5px,3.19vw,15px);gap:.6em;margin-top:1.2em}
+ .cut{padding:.51em 1.02em}
+}
+@media(max-width:358px){
+ .versions{font-size:11.2px}.cut{padding:.5em .71em}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <a href="../../Bissen.html" class="signature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 41" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="miter">
+  <path d="M1 38V12L26 2.8 51 12V38M6 38V15L26 7.65 46 15V38M11 38V18L26 12.5 41 18V38M16 38V21L26 17.35 36 21V38M21 38V24L26 22.2 31 24V38"/></g></svg><span>Maison Bissen<small class="mini">Luxembourg</small></span></a>
+ <div class="mini head-centre">The film</div>
+ <nav><a href="Mix/index.html">Listen <span>↗</span></a><a href="Camera%20paths.html#slope/1">Camera paths <span>↗</span></a><a href="../../Bissen.html">Exhibition <span>↗</span></a></nav>
+</header>
+<main>
+ <div class="title">
+  <h1>A day <em>on the slope.</em></h1>
+  <div class="meta mini"><i></i><span id="format">Full mix</span><b></b> <span>01:20 &nbsp; / &nbsp; 25 fps</span></div>
+ </div>
+ <div class="cinema">
+  <section class="view" aria-label="Screening">
+   <div class="projector">
+    <video id="screen" width="1920" height="1080" preload="metadata" playsinline controls src="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4" poster="Posters/01.jpg" aria-label="Bissen architectural film">
+     <a href="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4">View the film file</a>
+    </video>
+    <button id="curtain" aria-label="Play the film" type="button" hidden>
+     <img id="frontispiece" src="Posters/01.jpg" width="1920" height="1080" alt="">
+     <span class="play"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M16 11L36 23L16 35Z"/></svg></span>
+     <span id="running" class="mini"></span>
+    </button>
+    <div id="fault" hidden><p>Open the video with a local H.264 player.</p><a id="openMovie" href="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4">Open MP4 ↗</a></div>
+   </div>
+   <div class="versions">
+   <div class="sound-mode" role="group" aria-label="Soundtrack"><button type="button" class="cut" data-edition="0" aria-pressed="true">Full mix</button><button type="button" class="cut" data-edition="1" aria-pressed="false">Without music</button><button type="button" class="cut" data-edition="2" aria-pressed="false">Silent</button></div>
+   <a id="takePrint" href="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4" class="asset" download aria-label="Download selected film">MP4 ↘</a>
+  </div>
+   <div class="caption">
+    <span class="mini" id="counter">01</span>
+    <h2 id="name">First light</h2>
+    <div class="transport">
+     <button id="prev" title="Previous shot" aria-label="Previous shot"><svg class="back" viewBox="0 0 32 32"><path d="M3 16H28M18 6L28 16L18 26"/></svg></button>
+     <button id="next" title="Next shot" aria-label="Next shot"><svg viewBox="0 0 32 32"><path d="M3 16H28M18 6L28 16L18 26"/></svg></button>
+    </div>
+   </div>
+   <div class="actions">
+    <span class="mini" id="timecode"></span>
+    <a class="asset" id="mp4" href="/maison-bissen-films/Gallery/Film/Clips/01.mp4" download>Clip &nbsp; ↘</a>
+    <a class="asset" id="mov" href="Camera%20paths.html#slope/1">Camera &nbsp; ↘</a>
+   </div>
+  </section>
+  <section class="book" aria-label="Select a shot">
+   <div class="book-top"><h2 class="mini" id="chapter">Chapters</h2><div class="switch"><button id="whole" aria-pressed="true" type="button">Film</button><button type="button" aria-pressed="false" id="pieces">Clips</button></div></div>
+   <ol id="strips"><li id="take-01">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/01.mp4" data-take="01" aria-label="01. First light, 8 seconds">
+     <span class="no mini">01</span><img src="Posters/01.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">First light<small class="mini">08:20 &nbsp; / &nbsp; 31 mm</small></span><span class="time mini">00:00</span>
+    </a></li>
+<li id="take-02">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/02.mp4" data-take="02" aria-label="02. At walking height, 6 seconds">
+     <span class="no mini">02</span><img src="Posters/02.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">At walking height<small class="mini">08:55 &nbsp; / &nbsp; 29 mm</small></span><span class="time mini">00:08</span>
+    </a></li>
+<li id="take-03">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/03.mp4" data-take="03" aria-label="03. Green between concrete, 5 seconds">
+     <span class="no mini">03</span><img src="Posters/03.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Green between concrete<small class="mini">09:40 &nbsp; / &nbsp; 43 mm</small></span><span class="time mini">00:14</span>
+    </a></li>
+<li id="take-04">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/04.mp4" data-take="04" aria-label="04. Turn the corner, 5 seconds">
+     <span class="no mini">04</span><img src="Posters/04.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Turn the corner<small class="mini">09:40 &nbsp; / &nbsp; 29 mm</small></span><span class="time mini">00:19</span>
+    </a></li>
+<li id="take-05">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/05.mp4" data-take="05" aria-label="05. Five risers, 6 seconds">
+     <span class="no mini">05</span><img src="Posters/05.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Five risers<small class="mini">10:21 &nbsp; / &nbsp; 24 mm</small></span><span class="time mini">00:24</span>
+    </a></li>
+<li id="take-06">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/06.mp4" data-take="06" aria-label="06. Through the door, 6 seconds">
+     <span class="no mini">06</span><img src="Posters/06.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Through the door<small class="mini">10:21 &nbsp; / &nbsp; 24 mm</small></span><span class="time mini">00:30</span>
+    </a></li>
+<li id="take-07">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/07.mp4" data-take="07" aria-label="07. The glazed end, 6 seconds">
+     <span class="no mini">07</span><img src="Posters/07.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">The glazed end<small class="mini">10:21 &nbsp; / &nbsp; 24 mm</small></span><span class="time mini">00:36</span>
+    </a></li>
+<li id="take-08">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/08.mp4" data-take="08" aria-label="08. Along the gable, 6 seconds">
+     <span class="no mini">08</span><img src="Posters/08.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Along the gable<small class="mini">16:05 &nbsp; / &nbsp; 28 mm</small></span><span class="time mini">00:42</span>
+    </a></li>
+<li id="take-09">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/09.mp4" data-take="09" aria-label="09. Afternoon stillness, 5 seconds">
+     <span class="no mini">09</span><img src="Posters/09.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Afternoon stillness<small class="mini">16:05 &nbsp; / &nbsp; 25 mm</small></span><span class="time mini">00:48</span>
+    </a></li>
+<li id="take-10">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/10.mp4" data-take="10" aria-label="10. Above the cut, 7 seconds">
+     <span class="no mini">10</span><img src="Posters/10.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Above the cut<small class="mini">17:28 &nbsp; / &nbsp; 25 mm</small></span><span class="time mini">00:53</span>
+    </a></li>
+<li id="take-11">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/11.mp4" data-take="11" aria-label="11. A brief crossing, 7 seconds">
+     <span class="no mini">11</span><img src="Posters/11.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">A brief crossing<small class="mini">17:28 &nbsp; / &nbsp; 35 mm</small></span><span class="time mini">01:00</span>
+    </a></li>
+<li id="take-12">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/12.mp4" data-take="12" aria-label="12. Grain and glass, 5 seconds">
+     <span class="no mini">12</span><img src="Posters/12.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">Grain and glass<small class="mini">18:05 &nbsp; / &nbsp; 45 mm</small></span><span class="time mini">01:07</span>
+    </a></li>
+<li id="take-13">
+    <a class="strip" href="/maison-bissen-films/Gallery/Film/Clips/13.mp4" data-take="13" aria-label="13. The last light, 8 seconds">
+     <span class="no mini">13</span><img src="Posters/13.jpg" width="1920" height="1080" alt="">
+     <span class="strip-title">The last light<small class="mini">21:59 &nbsp; / &nbsp; 29 mm</small></span><span class="time mini">01:12</span>
+    </a></li></ol>
+  </section>
+ </div>
+ <footer>
+  <div class="availability"><div class="downloads"><a href="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4" class="download" download>Full mix &nbsp; ↘</a><a href="/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Without%20music.mp4" class="download" download>Without music &nbsp; ↘</a><a href="/maison-bissen-films/Gallery/Film/A%20day%20on%20the%20slope.mp4" class="download" download>Silent &nbsp; ↘</a></div><p>Choose the soundtrack below the picture. The individual clips are silent. Select Listen for all ten tracks and the score.</p></div>
+  <p>The moving images come from the Bissen model. The wind, traffic and train are animated. The railway level and neighbouring buildings are approximate.</p>
+  <p class="tech">Clips &nbsp; 1920 × 1080 &nbsp; H.264<br>25 fps &nbsp; <a href="../Line%20and%20light/index.html#compare">Compare ↗</a> &nbsp; <a href="Mix/index.html">Listening room ↗</a></p>
+ </footer>
+</main>
+<script type="application/json" id="source">{"shots":[{"id":"01","title":"First light","lens":31,"sun":"08:20","start":0,"end":8,"length":8.0,"code":"01:00:00:00","web":5.62},{"id":"02","title":"At walking height","lens":29,"sun":"08:55","start":8,"end":14,"length":6.0,"code":"01:00:08:00","web":6.44},{"id":"03","title":"Green between concrete","lens":43,"sun":"09:40","start":14,"end":19,"length":5.0,"code":"01:00:14:00","web":4.59},{"id":"04","title":"Turn the corner","lens":29,"sun":"09:40","start":19,"end":24,"length":5.0,"code":"01:00:19:00","web":4.68},{"id":"05","title":"Five risers","lens":24,"sun":"10:21","start":24,"end":30,"length":6.0,"code":"01:00:24:00","web":3.32},{"id":"06","title":"Through the door","lens":24,"sun":"10:21","start":30,"end":36,"length":6.0,"code":"01:00:30:00","web":1.54},{"id":"07","title":"The glazed end","lens":24,"sun":"10:21","start":36,"end":42,"length":6.0,"code":"01:00:36:00","web":3.84},{"id":"08","title":"Along the gable","lens":28,"sun":"16:05","start":42,"end":48,"length":6.0,"code":"01:00:42:00","web":9.35},{"id":"09","title":"Afternoon stillness","lens":25,"sun":"16:05","start":48,"end":53,"length":5.0,"code":"01:00:48:00","web":1.97},{"id":"10","title":"Above the cut","lens":25,"sun":"17:28","start":53,"end":60,"length":7.0,"code":"01:00:53:00","web":8.81},{"id":"11","title":"A brief crossing","lens":35,"sun":"17:28","start":60,"end":67,"length":7.0,"code":"01:01:00:00","web":5.22},{"id":"12","title":"Grain and glass","lens":45,"sun":"18:05","start":67,"end":72,"length":5.0,"code":"01:01:07:00","web":1.44},{"id":"13","title":"The last light","lens":29,"sun":"21:59","start":72,"end":80,"length":8.0,"code":"01:01:12:00","web":4.02}],"movie":"/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4","prints":[{"name":"Full mix","url":"/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Full%20mix.mp4","sound":true},{"name":"Without music","url":"/maison-bissen-films/Gallery/Film/Mix/A%20day%20on%20the%20slope%20%C2%B7%20Without%20music.mp4","sound":true},{"name":"Silent","url":"/maison-bissen-films/Gallery/Film/A%20day%20on%20the%20slope.mp4","sound":false}]}</script>
+<script>(()=>{
+'use strict';
+const by=id=>document.getElementById(id);
+const db=JSON.parse(by('source').textContent),takes=db.shots;
+const ui=by('screen'),links=Array.from(document.querySelectorAll('.strip'));
+const full=by('whole'),clips=by('pieces'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:940px)');
+const transport=document.querySelector('.transport');
+const curtain=by('curtain'),picture=by('frontispiece');
+curtain.hidden=false;ui.tabIndex=-1;
+curtain.onclick=()=>{resume();ui.focus({preventScroll:true})};
+ui.addEventListener('play',()=>{curtain.hidden=true;ui.tabIndex=0});
+let standalone=!db.movie,index=-1,epoch=0,pending=null,variant=0,target=0,pace=1;
+const cuts=Array.from(document.querySelectorAll('.cut')),prints=db.prints||[];
+const activeFilm=()=>prints[variant]?.url||db.movie;
+function soundControls(){
+ for(const [i,b]of cuts.entries())state(b,!standalone&&i===variant);
+ by('format').textContent=standalone?'Silent clip':prints[variant]?.name||'Silent picture';
+ if(prints.length){
+  by('takePrint').href=activeFilm();
+  by('takePrint').title='Download '+prints[variant].name;
+ }
+}
+const state=(el,value)=>el.setAttribute('aria-pressed',String(value));
+const when=i=>Math.max(0,Math.min(takes.length-1,i));
+const format=k=>String(k).padStart(2,'0');
+function sync(i){
+ if(index===i)return;
+ index=i;
+ const t=takes[i];
+ by('counter').textContent=t.id;
+ by('name').textContent=t.title;
+ if(!curtain.hidden){
+  picture.src='Posters/'+t.id+'.jpg';
+  const amount=standalone?t.length:80-t.start;
+  by('running').textContent='Play  /  '+format(Math.floor(amount/60))+':'+format(Math.round(amount%60));
+  curtain.setAttribute('aria-label',standalone?'Play clip '+t.id+', '+t.title:'Play film from '+t.title);
+ }
+ by('mp4').textContent='Clip '+t.id+'  ·  MP4 ↘';
+ by('mov').textContent='Camera '+t.id+' ↗';
+ by('mp4').href='/maison-bissen-films/Gallery/Film/Clips/'+t.id+'.mp4';
+ by('mov').href='Camera%20paths.html#slope/'+(i+1);
+ by('timecode').textContent='TC '+t.code+'  /  '+t.length+' s  /  '+t.lens+' mm';
+ for(let j=0;j<links.length;j++){
+  const link=links[j];
+  if(j===index){
+   link.setAttribute('aria-current','true');
+   if(!narrow.matches){
+    const outside=by('strips').getBoundingClientRect(),inside=link.getBoundingClientRect();
+    let delta=inside.bottom>outside.bottom?inside.bottom-outside.bottom:Math.min(0,inside.top-outside.top);
+    if(Math.abs(delta)>1)by('strips').scrollBy({top:delta,behavior:reduce.matches?'instant':'smooth'});
+   }
+  }else link.removeAttribute('aria-current');
+ }
+}
+let lastPresentation=-Infinity;
+function syncAt(seconds){
+ if(standalone||pending!=null||ui.readyState<1||ui.seeking)return;
+ let last=0;
+ for(let i=1;i<takes.length;i++)if(seconds+.00001>=takes[i].start)last=i;
+ sync(last);
+}
+function clock(){
+ if(ui.paused||performance.now()-lastPresentation>220)syncAt(ui.currentTime);
+}
+function resume(){
+ const promise=ui.play();
+ if(promise)promise.catch(()=>{if(ui.error)by('fault').hidden=false});
+}
+function cue(k,play=false,fromList=false,offset=null){
+ const i=when(k),t=takes[i],id=++epoch;
+ pending=i;
+ const media=standalone?'/maison-bissen-films/Gallery/Film/Clips/'+t.id+'.mp4':activeFilm();
+ const change=ui.getAttribute('src')!==media;
+ const at=offset??(standalone?0:t.start);
+ if(ui.readyState>=1&&ui.playbackRate>0)pace=ui.playbackRate;
+ target=at;
+ soundControls();
+ if(change){
+  by('fault').hidden=true;
+  ui.pause();ui.poster='Posters/'+t.id+'.jpg';ui.src=media;ui.playbackRate=pace;
+ }
+ by('openMovie').href=media;
+ if(full){state(full,!standalone);state(clips,standalone)}
+ by('chapter').textContent=standalone?'Individual shots':'Chapters';
+ transport.hidden=takes.length<2;
+  if(!curtain.hidden&&index===i)index=-1;
+ sync(i);
+ const ready=()=>{
+  if(id!==epoch)return;
+  if(ui.playbackRate!==pace)ui.playbackRate=pace;
+  if(Math.abs(ui.currentTime-at)>.001)ui.currentTime=at;
+  pending=null;
+ };
+ if(ui.readyState>=1)ready();
+ else ui.addEventListener('loadedmetadata',ready,{once:true});
+ if(play)resume();
+ if(fromList&&narrow.matches)document.querySelector('.projector').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+}
+function step(n){
+ cue((index+n+takes.length)%takes.length,!ui.paused||ui.ended);
+}
+for(const [i,t] of links.entries())t.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();cue(i,true,true);
+});
+if(full){
+ for(const [n,b]of cuts.entries())b.onclick=()=>{
+  if(variant===n&&!standalone)return;
+  const running=!ui.paused&&!ui.ended,secs=pending==null?ui.currentTime:target;
+  const current=standalone?takes[index].start+secs:secs;
+  standalone=false;variant=n;
+  cue(index,running,false,Math.max(0,Math.min(79.96,current)));
+ };
+ full.onclick=()=>{if(!standalone)return;standalone=false;cue(index,!ui.paused,true)};
+ clips.onclick=()=>{if(standalone)return;standalone=true;cue(index,!ui.paused,true)};
+}
+by('prev').onclick=()=>step(-1);by('next').onclick=()=>step(1);
+ui.addEventListener('error',()=>{if(ui.error)by('fault').hidden=false});
+ui.addEventListener('timeupdate',clock);
+ui.addEventListener('seeked',()=>syncAt(ui.currentTime));
+function sample(now,frame){
+ if(!standalone&&pending==null&&!ui.paused&&!ui.seeking&&ui.readyState>=2){
+  lastPresentation=performance.now();
+  if(frame.mediaTime>=takes[index].end-.00001||frame.mediaTime<takes[index].start-.00001)syncAt(frame.mediaTime);
+ }
+ ui.requestVideoFrameCallback(sample);
+}
+ui.requestVideoFrameCallback?.(sample);
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.target===ui)return;
+ if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(ui.paused)resume();else ui.pause()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+function fragment(){
+ const key=location.hash.match(/^#(clip|shot)-(\d\d)$/);
+ let i=key?takes.findIndex(x=>x.id===key[2]):-1;
+ standalone=!db.movie||key?.[1]==='clip';
+ cue(Math.max(0,i));
+}
+window.addEventListener('hashchange',fragment);
+fragment();
+})();
+</script>
+</body></html>

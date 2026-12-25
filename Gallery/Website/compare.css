@@ -1,0 +1,38 @@
+#matchLine[hidden],#comparisonSurface[hidden]{display:none!important}
+#screening #matchLine{margin-left:auto;margin-right:clamp(16px,2.4vw,47px);gap:.6em;white-space:nowrap;flex-shrink:0}
+#screening.has-ink #programmeToggle{margin-left:0}
+#screening #matchLine svg{width:24px;height:24px;color:var(--bronze)}
+#screening #matchLine[aria-pressed=true]{color:var(--bronze)}
+#screening #matchLine[aria-pressed=true] svg path:nth-of-type(2){transform:translateX(-1px) scaleX(-1);transform-box:fill-box;transform-origin:left center}
+#screening.using-ink #picture{opacity:0}
+#comparisonSurface{position:absolute;background:#0d1411;overflow:hidden;width:0;height:0;pointer-events:none;touch-action:none;--at-ink:50%}
+#matchedFrame{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+#movingBorder{position:absolute;inset:0;cursor:ew-resize;opacity:0;touch-action:none}
+#comparisonSurface[data-ready=true] #movingBorder{opacity:1;pointer-events:auto}
+#movingBorder:focus-visible{outline:2px solid #fff3cb;outline-offset:-3px}
+#movingBorder i{position:absolute;inset:0 auto 0 var(--at-ink);width:1px;background:#ffe6bb;box-shadow:0 0 0 1px #342f2959;pointer-events:none}
+#movingBorder span{display:grid;place-items:center;position:absolute;left:0;top:66%;width:clamp(32px,3vw,60px);aspect-ratio:1;border-radius:50%;background:#a74223;color:#fff4db;box-shadow:0 2px 6px #0005;transform:translate(-50%,-50%);pointer-events:none}
+#movingBorder svg{width:54%;height:auto}
+#movingBorder:is(:active,:focus-visible) span{outline:1px solid currentColor;outline-offset:3px}
+#screening.using-ink #savePrint{color:inherit}
+@media(min-width:781px) and (max-width:1070px){
+ #screening.has-ink:not(:fullscreen) #filmRate{display:none}
+}
+@media(max-width:780px){
+ #screening #matchLine{margin-right:1.35vw;font-size:14px}
+ #screening #matchLine span{display:none}
+ #screening #matchLine svg{width:21px;height:21px}
+ #screening.has-ink:not(:fullscreen) .projector-head>div{max-width:calc(100% - 179px)}
+ #screening.has-ink:not(:fullscreen) #pictureName{max-width:100%;font-size:clamp(18px,5.25vw,31px)}
+}
+@media(max-width:460px){
+ #screening.has-ink:not(:fullscreen) .projector-head>div{max-width:calc(100% - 152px)}
+ #screening.has-ink:not(:fullscreen) #filmRate{display:none}
+ #screening.has-ink .projector-head>button{font-size:14px}
+ #screening.has-ink:not(:fullscreen) #pictureName{max-width:94%;font-size:clamp(18px,5vw,25px)}
+ #screening.has-ink #programmeToggle,#screening #matchLine{margin-right:1vw}
+}
+@media(max-width:359px){
+ #screening.has-ink:not(:fullscreen) .projector-head>div{max-width:calc(100% - 143px)}
+ #screening.has-ink:not(:fullscreen) .projector-head .close svg{display:none}
+}

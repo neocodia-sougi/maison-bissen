@@ -1,0 +1,73 @@
+/* W01. The strip stays within the line once occupied by the fixed-light label. */
+#window .sing{
+ pointer-events:auto;display:inline-flex;white-space:nowrap;align-items:center;
+ gap:.62em;color:#ffe1b3;outline-offset:7px;letter-spacing:.066em;
+ position:relative;text-decoration:none;line-height:1.26;touch-action:manipulation
+}
+#window .sing:before{content:"";position:absolute;inset:calc(50% - 21px) -.48em}
+#window .sing span{position:relative}
+#window .sing span:before,#window .sing span:after{
+ content:"";position:absolute;height:1px;left:0;right:0;bottom:-.32em;
+ background:currentColor;opacity:.49
+}
+#window .sing span:after{opacity:1;scale:0 1;transform-origin:left;transition:scale .52s var(--out)}
+#window .sing svg{width:1.7em;height:1.23em;stroke:currentColor;fill:none;stroke-width:1.72;stroke-linecap:round;overflow:visible}
+#window .sing path{transform-origin:50% 50%}
+#window .sing:is(:focus-visible,:hover) span:after{scale:1}
+#window .sing:is(:focus-visible,:hover){color:white}
+@media(min-width:681px) and (max-width:917px) and (min-aspect-ratio:4/5){
+ #window .glass-copy .exposure-ticker{gap:.65em;font-size:9px}
+ #window .glass-copy .exposure-ticker b{width:1.7em}
+}
+@media(max-width:680px),(max-aspect-ratio:4/5){
+ #window .glass-copy .exposure-ticker{gap:.84em;font-size:10px}
+ #window .glass-copy .exposure-ticker b{width:2.1em}
+ #window .sing:before{inset:calc(50% - 17px) -.42em}
+ #window .sing{letter-spacing:.025em;gap:.45em}
+ #window .glass-title h3{margin-top:.39em}
+}
+@media(max-width:373px){
+ #window .glass-copy .exposure-ticker{gap:.58em}
+ #window .glass-copy .exposure-ticker b{width:1.32em}
+ #window #materialFact{font-size:9px;top:1px}
+}
+#notesPanel{
+ overflow:hidden;background:#08171d;color:#f8f2e6;width:100%;height:100%;
+ position:fixed;inset:0;isolation:isolate
+}
+#notesPanel::backdrop{background:#07171d}
+#notesPanel .close{
+ z-index:5;position:absolute;top:calc(max(env(safe-area-inset-top),18px,2.9svh) + clamp(22px,min(3.3svh,2.55vw),60px));
+ transform:translateY(-50%);right:max(4.05vw,env(safe-area-inset-right),24px);background:transparent;
+ min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:.66em;
+ font:400 clamp(15px,1.18vw,26px)/1.1 var(--type);letter-spacing:-.02em;color:#fff4db
+}
+#notesPanel .close svg{height:1.38em;width:1.38em;stroke:currentColor;stroke-width:1.3;transition:rotate .44s var(--out)}
+#notesPanel .close:focus-visible{outline:2px solid #ffc189;outline-offset:3px}
+#notesPanel .close:hover{color:#f6b57c}
+#notesPanel .close:hover svg{rotate:90deg}
+#notesStage,#notesStage iframe,.hear-wait{
+ position:absolute;display:block;inset:0;width:100%;height:100%;color-scheme:dark;border:0
+}
+#notesStage{opacity:0;transition:opacity .66s var(--out);pointer-events:none}
+#notesPanel.listening #notesStage{opacity:1;pointer-events:auto}
+.hear-wait{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:21px}
+.hear-wait .fine{font-size:12px;letter-spacing:.13em}
+.hear-wait a{font-size:16px;text-decoration:underline;text-underline-offset:.32em;color:var(--peach)}
+.hear-bells{display:flex;align-items:center;gap:9px;height:53px}
+.hear-bells i{display:block;width:2px;height:53%;background:#a7dce5;transform-origin:center}
+.hear-bells i:nth-child(2n){height:69%;background:#f6b57c}
+.hear-bells i:nth-child(3n){height:37%}
+.hear-bells i:nth-child(4){height:100%}
+@keyframes whisper{0%,100%{scale:1 .38}50%{scale:1 1}}
+:root:not(.reduced) #window .sing:is(:focus-visible,:hover) path,:root:not(.reduced) .hear-bells i{animation:whisper .77s ease-in-out infinite}
+:root:not(.reduced) #window .sing path:nth-child(2n),:root:not(.reduced) .hear-bells i:nth-child(2n){animation-delay:-.22s}
+:root:not(.reduced) #window .sing path:nth-child(3n),:root:not(.reduced) .hear-bells i:nth-child(3n){animation-delay:-.35s}
+:root:not(.reduced) #window .sing path:nth-child(5n),:root:not(.reduced) .hear-bells i:nth-child(5n){animation-delay:-.48s}
+.reduced #notesStage,.reduced #notesPanel .close svg,.reduced #window .sing span:after{transition:none}
+@media(max-width:750px),(max-aspect-ratio:9/10){
+ #notesPanel .close{top:calc(max(env(safe-area-inset-top),13px,1.88svh) + 22.5px);right:max(env(safe-area-inset-left),env(safe-area-inset-right),5.24vw);font-size:14px}
+}
+@media(min-aspect-ratio:14/10) and (max-height:565px){
+ #notesPanel .close{top:27px;right:max(env(safe-area-inset-left),env(safe-area-inset-right),3.7vw);font-size:13px}
+}

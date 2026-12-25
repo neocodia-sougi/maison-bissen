@@ -1,0 +1,148 @@
+/* Index and the reading table */
+.mast-play,.menu-end,.folio-tit,.folio-top,.folio-base,.folio-chooser,.folio-steps{display:flex;align-items:center}
+.mast-play{font:inherit;gap:.67em;min-height:44px;letter-spacing:inherit}
+.mast-play svg{width:1.55em;height:1.55em;transition:scale .51s var(--out),color .4s}
+.mast-play:hover svg{scale:1.17}
+.mast-play:hover svg path{transform:translateX(1px)}
+.menu-end{gap:clamp(24px,3.54vw,88px)}
+.menu-end .line-link{white-space:nowrap}
+#wholeBook svg{width:1.63em;height:1.38em}
+#menu{background:#f2f0e6}
+#menu .menu-grid{grid-template-columns:47.55% 1fr;gap:6.7%;margin:1vh 0 3vh}
+#menu .menu-plate{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:0;min-width:0}
+#readImprint{display:block;width:111%;height:auto;aspect-ratio:1.28;max-height:61svh;cursor:zoom-in}
+#bookWrap{position:relative;isolation:isolate;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;touch-action:none;pointer-events:none}
+#bookWrap canvas,#flatPaper,.mark-loader{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden}
+#bookWrap[data-paper=turn] canvas,#bookWrap[data-paper=still] #flatPaper{visibility:visible}
+#bookWrap:not([data-paper]) .mark-loader,#bookWrap[data-paper=fail] .mark-loader{visibility:visible;display:grid;place-items:center}
+.mark-loader svg{width:min(86px,22%);height:auto;opacity:.5;aspect-ratio:52/41}
+#flatPaper{display:flex;height:auto;width:88.4%;margin:auto;align-items:center;justify-content:center;aspect-ratio:1.6;filter:drop-shadow(3px 9px 16px #2c20112a)}
+#flatPaper.single{width:44.2%}
+#flatPaper img{height:100%;width:50%;object-fit:contain;position:relative;aspect-ratio:.8}
+#flatPaper img:first-child{box-shadow:0 2px #cfcdbf,-1px 3px #f4eddd,-2px 6px #b1aa97}
+#flatPaper img:last-child{box-shadow:0 2px #cfcdbf,1px 3px #f4eddd,2px 6px #b1aa97}
+#flatPaper:after{content:"";position:absolute;inset:0;margin:auto;background:linear-gradient(90deg,transparent 47%,#08090905 49%,#160b012e 50%,#110f0b0c 51%,transparent 53%)}
+#bookWrap.single #flatPaper:after{display:none}
+#folioCall{gap:.65em}
+#pageNums{margin-right:1.13em;color:var(--warm)}
+#menu .index-row{position:relative;border-top:1px solid var(--thin)}
+#menu .index-row:last-child{border-bottom:1px solid var(--thin)}
+#menu nav a.chapter-link{display:grid;position:relative;border:0;grid-template-columns:10% auto 1fr;font-size:clamp(38px,min(5.18vw,8.52svh),146px);line-height:1.205;letter-spacing:-.051em}
+#menu nav .headline{position:relative;transition:translate .62s var(--out);padding-bottom:.05em}
+#menu nav a.chapter-link:hover .headline,#menu nav a.chapter-link:focus-visible .headline{translate:.095em}
+#menu nav a.chapter-link svg{width:.51em;height:.51em;opacity:.61;transition:rotate .49s var(--out),transform .5s var(--out),opacity .4s}
+#menu nav a.side-path{display:flex;position:absolute;right:13%;top:50%;translate:0 -50%;align-items:center;justify-content:flex-end;min-height:40px;padding-inline:.35em;border:0;font:500 clamp(13px,1vw,22px)/1.2 var(--type);letter-spacing:-.016em;color:#43554b}
+#menu .side-path:before{content:"";display:block;width:1em;height:1px;background:currentColor;margin-right:.66em;opacity:.5;transition:width .52s var(--out)}
+#menu nav a.side-path:hover,#menu nav a.side-path:focus-visible{color:var(--warm)}
+#menu .pointed .chapter-link .fine{color:var(--warm)}
+#menu .pointed .side-path:before{width:1.85em}
+#menu .pointed a.chapter-link svg{opacity:1;color:var(--warm)}
+#menu .pointed a.chapter-link .fine:before{content:"";width:.44em;height:.44em;background:currentColor;position:absolute;border-radius:50%;margin-left:-1.04em;margin-top:.36em}
+@keyframes indexStep{0%{opacity:0;translate:0 .36em}100%{opacity:1;translate:0 0}}
+html:not(.reduced) #menu[open] .headline{animation:indexStep .7s calc(.09s + var(--row)*.046s) var(--out) backwards}
+.index-row:nth-child(1){--row:0}.index-row:nth-child(2){--row:1}.index-row:nth-child(3){--row:2}.index-row:nth-child(4){--row:3}.index-row:nth-child(5){--row:4}.index-row:nth-child(6){--row:5}
+#reader{background:#e8e5d9;color:var(--ink);overflow:hidden}
+#reader .shelf{height:100%;width:100%;padding:0 var(--edge);display:grid;grid-template-rows:clamp(60px,8.35svh,97px) minmax(0,1fr) clamp(74px,10.2svh,127px)}
+#reader .folio-top{justify-content:space-between}
+#reader .folio-tit{font:400 clamp(26px,2.4vw,62px)/.9 var(--serif);letter-spacing:-.046em}
+.folio-tit em{color:var(--warm);margin-left:.35em}
+.folio-tit svg{width:1.27em;height:auto;aspect-ratio:52/41;margin-right:.42em}
+#reader .folio-base{position:relative;justify-content:space-between;border-top:1px solid var(--thin)}
+#reader .folio-chooser{gap:clamp(8px,1vw,22px)}
+#pageStatus{white-space:pre;letter-spacing:.04em}
+#reader .folio-chooser button{width:clamp(38px,3vw,56px);min-height:44px;display:grid;place-items:center}
+.folio-chooser button svg{width:min(75%,32px);height:auto;aspect-ratio:1}
+#reader .folio-steps{position:absolute;left:50%;translate:-50% 0}
+#reader .folio-steps button{min-height:44px;max-width:41px;width:2.1vw;display:grid;place-items:center}
+#reader .folio-steps button:nth-child(odd):not(:last-child){margin-right:.17vw}
+#reader .folio-steps button:before{content:"";display:block;height:16px;width:2px;background:#1f382b65;transition:height .3s var(--out),background .25s}
+#reader .folio-steps button:hover:before{height:23px;background:var(--ink)}
+#reader .folio-steps button[aria-pressed=true]:before{height:32px;background:var(--warm)}
+#binding{overflow:hidden;position:relative;cursor:grab;user-select:none;touch-action:none;-webkit-user-select:none;outline-offset:-3px}
+#binding:focus-visible{outline-width:1px;outline-color:#a73c1c66}
+#binding.dragging{cursor:grabbing}
+#binding #bookWrap{position:absolute;inset:0;margin:auto}
+#binding.one-page #bookWrap{max-width:calc((100svh - 166px)*.789)}
+#binding #flatPaper{width:auto;height:auto;max-height:89%;max-width:92.58%;aspect-ratio:1.6;inset:auto;top:50%;left:50%;translate:-50% -50%;height:89%;width:fit-content}
+#binding #flatPaper img{width:auto;height:auto;max-height:100%;max-width:50%}
+#binding #bookWrap.single #flatPaper{aspect-ratio:.8}
+#binding #bookWrap.single #flatPaper img{max-width:100%}
+#binding.one-page #flatPaper{max-width:90.09%}
+#paperVisit{gap:.45em}
+#folioPdf span{margin-right:-.37em}
+@media(min-width:681px) and (max-width:1020px){
+ #menu .menu-grid{grid-template-columns:42.5% 1fr;gap:6%}
+ #menu nav a.chapter-link{font-size:min(5.75vw,9.3svh);line-height:1.4}
+ #menu nav a.side-path{font-size:12px;right:11%}
+ #menu .side-path:before{display:none}
+ #reader .folio-steps button{width:1.76vw}
+ .mast-links{gap:2.5vw}
+}
+@media(max-width:850px){
+ #reader .folio-steps{display:none}
+ #menu .pointed .chapter-link .fine:before{display:none}
+}
+@media(max-width:680px){
+ #mast .mast-play{min-width:28px;display:grid;place-items:center}
+ #mast .mast-play svg{height:23px;width:23px}
+ #mast .mast-play span{display:none}
+ #menu .menu-top{min-height:58px}
+ #menu .menu-bottom{min-height:64px}
+ #menu .menu-grid{margin:0 0 2vh;gap:.9vh}
+ #menu .menu-plate{height:clamp(136px,min(24svh,49vw),289px)}
+ #readImprint{width:min(89%,66vw);height:105%}
+ #folioCall{display:none}
+ #menu nav a.chapter-link{line-height:1.29;font-size:clamp(31px,min(11.45vw,6.21svh),70px);grid-template-columns:11% auto 1fr}
+ #menu nav a.side-path{font-size:12px;right:10%}
+ #menu .side-path:before{display:none}
+ .menu-end{gap:22px}
+ #reader .shelf{padding:0 4.7vw;grid-template-rows:62px minmax(0,1fr) 74px}
+ #reader .folio-tit{font-size:25px}#reader .folio-tit svg{width:1.05em}
+ #reader .menu-end{gap:16px}
+ #reader .menu-end .line-link{gap:.25em;font-size:13px}
+ #reader #folioPdf span{display:none}
+ #reader #binding{margin-inline:-4.7vw}
+ #reader .folio-chooser{gap:4px;margin-left:-.39em}
+ #reader #pageStatus{font-size:10px}
+ #reader .folio-chooser button{width:37px}
+ #reader #paperVisit{font-size:12.5px}
+}
+@media (max-width:368px){
+ #menu nav a.side-path{font-size:11px;right:9%}
+ #menu .menu-plate{height:clamp(130px,24svh,184px)}
+ #reader .folio-tit svg,.folio-tit em{display:none}
+ #reader .menu-end{gap:15px}
+ #reader .folio-chooser button{width:32px}
+ #reader #paperVisit{font-size:12px}
+ #menu .menu-end{gap:16px}
+}
+@media(max-height:619px) and (max-width:680px){
+ #menu .menu-plate{display:none}
+ #menu nav a.chapter-link{font-size:min(10.4svh,11.4vw);line-height:1.24}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #menu .menu-bottom,#menu .menu-top{height:50px;min-height:50px}
+ #menu .menu-grid{margin:2vh 0}
+ #menu nav a.chapter-link{font-size:8.7svh;line-height:1.215}
+ #menu nav a.side-path{font-size:12px}
+ #reader .shelf{grid-template-rows:47px minmax(0,1fr) 52px}
+ #reader .folio-tit{font-size:24px}
+ #reader .folio-steps button[aria-pressed=true]:before{height:22px}
+ #folioCall{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not(.allow-motion) .mast-play svg,html:not(.allow-motion) .menu *,html:not(.allow-motion) .folio-steps button:before{transition:none!important;animation:none!important}
+}
+#paperLens[aria-pressed=true]{color:var(--warm)}
+#paperLens svg{width:1.4em;height:1.4em}
+#paperLens[aria-pressed=true] svg{rotate:45deg}
+#reader .menu-end{gap:clamp(23px,2.3vw,52px)}
+@media(max-width:680px){
+ #reader .menu-end{gap:4.7vw}
+ #paperLens span{display:none}
+ #paperLens svg{width:21px;height:21px}
+}
+@media(min-width:681px) and (max-width:950px){
+ #reader .folio-steps{display:none}
+ #reader .shelf{padding:0 3vw}
+}

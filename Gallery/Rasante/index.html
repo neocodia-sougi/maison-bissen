@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="fresh">
+<head>
+ <meta charset="utf-8">
+ <title>Rasante · Sixty-four beats · Maison Bissen</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#101a16">
+ <meta name="color-scheme" content="dark">
+ <meta name="robots" content="noindex,nofollow">
+ <link rel="icon" type="image/svg+xml" href="./Player/mark.svg">
+ <link rel="stylesheet" href="./Player/room.css">
+ <link rel="preload" as="image" href="./Player/64/Cover.jpg">
+ <script>document.documentElement.className="waiting";history.scrollRestoration="manual"</script>
+ <script defer src="./Player/gear.js"></script>
+ <script defer src="./Player/lacquer.js"></script>
+ <script defer src="./Player/64/book.js"></script>
+ <script defer src="./Player/perform.js"></script>
+ <script defer src="./Player/64/photographs.js"></script>
+</head>
+<body>
+ <svg id="keys" width="0" height="0" aria-hidden="true">
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 3.2 21 12 6 20.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6.5 4h3.4v16H6.5zM14.1 4h3.4v16h-3.4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h29m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path d="m8 3 9 9-9 9" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+ </svg>
+ <div class="paper" aria-hidden="true"></div>
+ <main id="salon">
+  <header>
+   <a class="brand" href="../../Bissen.html" aria-label="Maison Bissen, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 41" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="miter">
+  <path d="M1 38V12L26 2.8 51 12V38M6 38V15L26 7.65 46 15V38M11 38V18L26 12.5 41 18V38M16 38V21L26 17.35 36 21V38M21 38V24L26 22.2 31 24V38"/></g></svg><span>Maison Bissen</span></a>
+   <a class="edition fine companion" href="../Film/Camera%20paths.html#rasante/4">3D<i></i> Camera paths</a>
+   <a class="return fine" href="../../Bissen.html#cinema">Cinema <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <section class="work" aria-label="Rasante">
+   <div class="lede">
+    <p class="fine label"><i></i><span>Sixty-four beats</span></p>
+    <h1>Rasante<em>.</em></h1>
+    <p class="one">One photograph for every beat.</p>
+    <a class="view" id="watch" href="/maison-bissen-films/Gallery/Rasante/Rasante.mp4">
+     <span class="disc"><svg aria-hidden="true"><use href="#triangle"/></svg></span>
+     <span class="watch-text">Watch film</span><span class="length fine">30.72 s</span>
+    </a>
+   </div>
+   <div id="prop" class="prop" role="group" aria-label="Split-flap picture viewer. Drag left to turn forward, or scroll." aria-describedby="instruction">
+    <div class="shadow" aria-hidden="true"></div>
+    <div class="fallback"><div><img id="still" decoding="async" width="1600" height="900" alt="" src="./Player/64/Cover.jpg"></div></div>
+    <canvas id="surface" width="1" height="1" aria-hidden="true"></canvas>
+    <p id="instruction" class="fine"><span></span><i>Scroll or drag to turn</i><span></span></p>
+   </div>
+  </section>
+  <section id="score" aria-label="View photographs in time with the music">
+   <div class="transport">
+    <button id="listen" aria-label="Play score with pictures" aria-pressed="false">
+     <span class="small-disc"><svg aria-hidden="true"><use id="playIcon" href="#triangle"/></svg></span>
+     <span id="hear">Play score</span>
+    </button>
+    <span class="tempo fine">125 bpm</span>
+   </div>
+   <div class="print">
+    <div id="rail"><canvas id="trace" width="1" height="1" aria-hidden="true"></canvas>
+     <input id="needle" type="range" min="0" max="64" step="0.002" value="0" aria-label="Browse each beat">
+    </div>
+    <div class="key fine"><span id="caption">Cover</span><span id="readout">64 plates</span></div>
+   </div>
+   <div class="advance">
+    <button id="left" aria-label="Previous photograph" title="Previous photograph"><svg aria-hidden="true"><use href="#step"/></svg></button>
+    <output id="number" aria-live="off"><span id="shown">00</span><i>/</i>64</output>
+    <button id="right" aria-label="Next photograph" title="Next photograph"><svg aria-hidden="true"><use href="#step"/></svg></button>
+   </div>
+  </section>
+ </main>
+ <audio id="audio" preload="metadata" src="./Ignition/Rasante.wav"></audio>
+ <dialog id="movie" aria-label="Watch Rasante">
+  <div class="theatre">
+   <div class="matinee">
+    <span class="movie-name">Rasante<span>.</span></span>
+    <div class="editions" aria-label="Choose soundtrack" role="group">
+     <button id="full" aria-pressed="true" class="fine">With music</button>
+     <button id="effects" aria-pressed="false" class="fine">Effects only</button>
+    </div>
+    <button id="exit" aria-label="Close film"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+   </div>
+   <video id="film" playsinline controls preload="none" aria-label="Rasante, a film of Maison Bissen. Instrumental music and sound effects, no dialogue."></video>
+   <div class="tail"><span class="fine">Bissen&nbsp;&nbsp; / &nbsp;&nbsp;Luxembourg</span><a id="direct" class="fine" href="/maison-bissen-films/Gallery/Rasante/Rasante.mp4">Open MP4 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </div>
+ </dialog>
+ <noscript><p class="plain">Use the film link above to watch. Enable JavaScript to turn the pictures.</p></noscript>
+</body>
+</html>

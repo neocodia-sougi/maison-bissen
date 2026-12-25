@@ -1,0 +1,27 @@
+/* Keep W01 and the six page tabs in reach together on a short phone. */
+@media(max-width:680px) and (max-height:631px) and (max-aspect-ratio:139/100){
+ #window .vitre{min-height:539px}
+ #window .glass-copy{top:60px}
+ #window .glass-title h3{margin-top:.43em;font-size:min(10.27vw,5.62svh)}
+ #window .glass-title p{font-size:13px;line-height:1.32}
+ #window .vitre-tools{bottom:66px}
+ #window .exposure-bottom{bottom:8px}
+}
+@media(min-aspect-ratio:14/10) and (max-width:680px) and (max-height:486px){
+ #window .vitre{min-height:310px}
+ #window .glass-copy{inset:18% auto 20% var(--edge);width:35%;justify-content:space-between}
+ #window .glass-title h3{margin:.35em 0 .24em -.035em;font-size:min(4.6vw,7.7svh);line-height:1.01}
+ #window .glass-title h3 span,#window .glass-title h3 em{display:block}
+ #window .glass-title p{line-height:1.28;font-size:clamp(12px,3.4svh,14px)}
+ #window .glass-copy .exposure-ticker{gap:.65em;font-size:9px}
+ #window .glass-copy .exposure-ticker b{width:1.73em}
+ #window #materialFact{position:static;font-size:9px}
+ #window #glassStage,#window #glassLines{transform:translate(18%,-5%)}
+ #window .glass-right #glassStage,#window .glass-right #glassLines{transform:translate(21%,-5%) scale(.89)}
+ #window #glassNegative{width:57%;left:auto;right:1.75%;transform:translateY(-5%)}
+ #window .touchglass{inset:9% 1.5vw 25% 38vw}
+ #window .vitre-shadow{background:linear-gradient(90deg,#0b1619cb,transparent 58%)}
+ #window .vitre-tools{bottom:13.9svh;left:45vw;right:var(--edge)}
+ #window .glass-turn button,#window .vitre-tools .line-link{font-size:13px}
+ #window .exposure-bottom{bottom:2px}
+}
